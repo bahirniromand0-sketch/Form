@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        fieldset {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background: #0078d7;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #005a9e;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f0fe;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h2>In The Name Of Kind Allah</h2>
+    <fieldset>
+        <h2>Registration</h2>
+
+        <label for="username">Your Name:</label>
+        <input id="username" type="text" placeholder="Enter your name" required>
+
+        <label for="fathername">Your Father Name:</label>
+        <input id="fathername" type="text" placeholder="Enter your Father name" required>
+
+        <label for="lastname">Your Last Name:</label>
+        <input id="lastname" type="text" placeholder="Enter your last name" required>
+
+        <label for="age">Your Age:</label>
+        <input id="age" type="number" placeholder="Enter your age" required>
+
+        <label for="mail">Your Email:</label>
+        <input id="mail" type="email" placeholder="Enter your Email" required>
+
+        <label for="gender">Gender:</label>
+        <select id="gender" required>
+            <option value="">Select</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+    </fieldset>
+
+    <fieldset>
+        <h3>Other Info...</h3>
+        <label for="hobby">What is your Hobby?</label>
+        <select id="hobby">
+            <option value="">Select</option>
+            <option value="Football">Football</option>
+            <option value="CirCkit">CirCkit</option>
+            <option value="Swim">Swim</option>
+            <option value="Running">Running</option>
+            <option value="Volleyball">Volleyball</option>
+        </select>
+
+        <!-- خانه خالی برای اطلاعات اضافی -->
+        <label for="extra">Additional Information:</label>
+        <input id="extra" type="text" placeholder="Enter any extra info">
+    </fieldset>
+
+    <button type="button" onclick="showResult()">Submit</button>
+
+    <div id="result"></div>
+
+    <script>
+        function showResult() {
+            const name = document.getElementById('username').value;
+            const father = document.getElementById('fathername').value;
+            const lastname = document.getElementById('lastname').value;
+            const age = document.getElementById('age').value;
+            const email = document.getElementById('mail').value;
+            const gender = document.getElementById('gender').value;
+            const hobby = document.getElementById('hobby').value;
+            const extra = document.getElementById('extra').value;
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `
+                <h3>Submitted Information:</h3>
+                <p><strong>Name:</strong> ${name}</p>
+                <p><strong>Father Name:</strong> ${father}</p>
+                <p><strong>Last Name:</strong> ${lastname}</p>
+                <p><strong>Age:</strong> ${age}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Gender:</strong> ${gender}</p>
+                <p><strong>Hobby:</strong> ${hobby}</p>
+                <p><strong>Additional Info:</strong> ${extra}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
