@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scientific Calculator</title>
+
+<style>
+body {
+  background: #0f172a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: sans-serif;
+}
+
+.calculator-glass {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 15px;
+  width: 300px;
+}
+
+.display {
+  background: black;
+  color: white;
+  padding: 10px;
+  font-size: 20px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  text-align: right;
+}
+
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+button {
+  height: 50px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.num { background: #334155; color: white; }
+.op { background: orange; color: white; }
+.equal { background: green; color: white; }
+
+button:hover {
+  opacity: 0.8;
+}
+</style>
+
+</head>
+<body>
+  <body>
+
+    <div style="text-align:center; margin-bottom:20px;">
+      <img src="2025_08_05_08_29_58_IMG_4627.JPEG" width="120" style="border-radius:50%;">
+      <h2 style="color:white;">My Calculator</h2>
+    </div>
+    
+    <div class="calculator-glass">
+
+<div class="calculator-glass">
+  <div id="display" class="display">0</div>
+
+  <div class="buttons-grid">
+    <button class="num" onclick="add('7')">7</button>
+    <button class="num" onclick="add('8')">8</button>
+    <button class="num" onclick="add('9')">9</button>
+    <button class="op" onclick="add('/')">÷</button>
+
+    <button class="num" onclick="add('4')">4</button>
+    <button class="num" onclick="add('5')">5</button>
+    <button class="num" onclick="add('6')">6</button>
+    <button class="op" onclick="add('*')">×</button>
+
+    <button class="num" onclick="add('1')">1</button>
+    <button class="num" onclick="add('2')">2</button>
+    <button class="num" onclick="add('3')">3</button>
+    <button class="op" onclick="add('-')">-</button>
+
+    <button class="num" onclick="add('0')">0</button>
+    <button class="num" onclick="add('.')">.</button>
+    <button onclick="clearDisplay()">AC</button>
+    <button class="op" onclick="add('+')">+</button>
+
+    <button class="equal" onclick="calculate()" style="grid-column: span 4">=</button>
+  </div>
+</div>
+
+<script>
+let current = '';
+
+function add(value) {
+  current += value;
+  document.getElementById("display").innerText = current;
+}
+
+function clearDisplay() {
+  current = '';
+  document.getElementById("display").innerText = '0';
+}
+
+function calculate() {
+  try {
+    current = eval(current).toString();
+    document.getElementById("display").innerText = current;
+  } catch {
+    document.getElementById("display").innerText = 'Error';
+  }
+}
+</script>
+
+</body>
+</html>
